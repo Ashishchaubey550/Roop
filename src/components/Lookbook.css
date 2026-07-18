@@ -1,0 +1,192 @@
+/* =============================================
+   LOOKBOOK — Scroll-Linked Parallax Gallery
+   
+   Strategy:
+   - Normal vertical flow (no pinning, no conflict with Lenis)
+   - GSAP scrub-linked x-translation makes the track slide left
+     as the user scrolls past the section
+   - Cards stagger in with scale + opacity on enter
+   ============================================= */
+
+.lookbook {
+  position: relative;
+  background-color: var(--color-bg);
+  padding: var(--spacing-3xl) 0;
+  overflow: hidden;
+}
+
+/* Header */
+.lookbook__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: var(--spacing-xl);
+}
+
+.lookbook__header-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.lookbook__header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.lookbook__label {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+}
+
+.lookbook__title {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1;
+}
+
+.lookbook__desc {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  text-align: right;
+  max-width: 350px;
+}
+
+.lookbook__view-all {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  transition: color var(--duration-fast) ease;
+  margin-top: 4px;
+}
+
+.lookbook__view-all:hover {
+  color: var(--color-text);
+}
+
+/* =============================================
+   VIEWPORT & TRACK
+   ============================================= */
+.lookbook__viewport {
+  overflow: visible;
+  padding: 0 clamp(20px, 4vw, 60px);
+}
+
+.lookbook__track {
+  display: flex;
+  gap: 20px;
+  will-change: transform;
+}
+
+/* =============================================
+   CARD
+   ============================================= */
+.lookbook__card {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(300px, 26vw, 420px);
+  height: clamp(400px, 60vh, 650px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-bg-card);
+}
+
+.lookbook__img-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lookbook__img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.lookbook__card:hover .lookbook__img-wrapper img {
+  transform: scale(1.06);
+}
+
+/* Info overlay */
+.lookbook__card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-lg) var(--spacing-md);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform: translateY(10px);
+  opacity: 0.9;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.lookbook__card:hover .lookbook__card-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.lookbook__card-number {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+}
+
+.lookbook__card-info h3 {
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  letter-spacing: 2px;
+}
+
+.lookbook__card-info p {
+  font-size: 0.8rem;
+}
+
+.lookbook__card-cta {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  transition: color var(--duration-fast) ease, transform 0.3s ease;
+}
+
+.lookbook__card-cta:hover {
+  color: var(--color-text);
+  transform: translateX(4px);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  .lookbook__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .lookbook__header-right {
+    align-items: flex-start;
+  }
+
+  .lookbook__desc {
+    text-align: left;
+  }
+
+  .lookbook__card {
+    width: 260px;
+    height: 380px;
+  }
+
+  .lookbook__track {
+    gap: 14px;
+  }
+
+  .lookbook__card-info {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

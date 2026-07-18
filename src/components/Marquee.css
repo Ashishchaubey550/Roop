@@ -1,0 +1,33 @@
+.marquee {
+  padding: var(--spacing-md) 0;
+  background: var(--color-accent);
+  overflow: hidden;
+  transform: rotate(-1.5deg) scale(1.03);
+  margin: 0;
+  position: relative;
+  z-index: 5;
+}
+
+.marquee__track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee__item {
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: var(--color-bg);
+  padding: 0 var(--spacing-xs);
+  transition: color var(--duration-fast) ease;
+}
+
+.marquee__item:hover {
+  color: var(--color-text);
+}
+
+.marquee__separator {
+  margin: 0 var(--spacing-md);
+  font-size: 0.8em;
+  opacity: 0.4;
+}

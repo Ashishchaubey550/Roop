@@ -1,0 +1,61 @@
+/* =============================================
+   SHARED INFO PAGES (Size Guide, Shipping, Returns)
+   ============================================= */
+.info-page { padding-top: calc(80px + var(--spacing-xl)); padding-bottom: var(--spacing-3xl); min-height: 100vh; }
+.info-page__breadcrumb { font-size: 0.75rem; letter-spacing: 1px; margin-bottom: var(--spacing-md); }
+.info-page__breadcrumb a { transition: color var(--duration-fast) ease; }
+.info-page__breadcrumb a:hover { color: var(--color-accent); }
+.info-page__sep { margin: 0 8px; opacity: 0.3; }
+.info-page__title { font-size: clamp(2.5rem, 5vw, 5rem); margin-bottom: var(--spacing-sm); }
+.info-page__intro { font-size: 0.95rem; line-height: 1.8; max-width: 600px; margin-bottom: var(--spacing-xl); }
+
+.info-page__section { margin-bottom: var(--spacing-xl); }
+.info-page__section-title { font-size: clamp(1.2rem, 2vw, 1.6rem); letter-spacing: 3px; margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-border); }
+.info-page__section-desc { font-size: 0.85rem; line-height: 1.8; margin-bottom: var(--spacing-md); max-width: 500px; }
+
+/* Size Table */
+.size-table-wrapper { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+.size-table { width: 100%; border-collapse: collapse; }
+.size-table th { padding: 14px 20px; background: var(--color-bg-card); font-size: 0.65rem; letter-spacing: 3px; font-weight: 600; text-align: left; border-bottom: 1px solid var(--color-border); }
+.size-table td { padding: 14px 20px; font-size: 0.9rem; border-bottom: 1px solid var(--color-border); }
+.size-table tr:last-child td { border-bottom: none; }
+.size-table tr:hover td { background: var(--color-bg-hover); }
+.size-table td:first-child { font-weight: 600; color: var(--color-accent); }
+
+/* Measure Grid */
+.measure-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-sm); }
+.measure-card { padding: var(--spacing-md); border-radius: var(--radius-lg); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.measure-card__icon { font-size: 2rem; }
+.measure-card h3 { font-size: 0.7rem; letter-spacing: 2px; font-weight: 600; }
+.measure-card p { font-size: 0.8rem; line-height: 1.7; }
+
+/* Info Notes */
+.info-notes { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.info-note { display: flex; gap: var(--spacing-sm); padding: var(--spacing-md); border-radius: var(--radius-md); align-items: flex-start; }
+.info-note__icon { font-size: 1.3rem; flex-shrink: 0; color: var(--color-accent); margin-top: 2px; }
+.info-note h4 { font-size: 0.75rem; letter-spacing: 2px; font-weight: 600; margin-bottom: 4px; }
+.info-note p { font-size: 0.8rem; line-height: 1.7; }
+
+/* Return Steps */
+.return-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-sm); }
+.return-step { padding: var(--spacing-md); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 12px; }
+.return-step__num { font-size: 2rem; color: var(--color-accent); opacity: 0.5; }
+.return-step h3 { font-size: 0.75rem; letter-spacing: 2px; font-weight: 600; }
+.return-step p { font-size: 0.8rem; line-height: 1.7; }
+
+/* FAQ */
+.info-faq { display: flex; flex-direction: column; }
+.info-faq__item { border-bottom: 1px solid var(--color-border); }
+.info-faq__question { width: 100%; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; background: none; border: none; color: var(--color-text); font-size: 0.9rem; text-align: left; transition: color var(--duration-fast) ease; }
+.info-faq__question:hover { color: var(--color-accent); }
+.info-faq__icon { font-size: 1.3rem; flex-shrink: 0; margin-left: var(--spacing-sm); }
+.info-faq__answer { padding: 0 0 18px 0; }
+.info-faq__answer p { font-size: 0.85rem; line-height: 1.8; }
+
+@media (max-width: 768px) {
+  .measure-grid { grid-template-columns: repeat(2, 1fr); }
+  .return-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .measure-grid { grid-template-columns: 1fr; }
+}

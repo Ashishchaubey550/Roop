@@ -1,0 +1,13 @@
+.order-confirm { padding-top: calc(80px + var(--spacing-xl)); padding-bottom: var(--spacing-3xl); min-height: 100vh; display: flex; align-items: center; }
+.order-confirm__inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md); max-width: 500px; margin: 0 auto; }
+.order-confirm__check { margin-bottom: var(--spacing-sm); }
+.order-confirm__title { font-size: clamp(2rem, 4vw, 3rem); }
+.order-confirm__sub { font-size: 0.9rem; line-height: 1.8; max-width: 380px; }
+.order-confirm__details { width: 100%; padding: var(--spacing-md); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 12px; }
+.order-confirm__row { display: flex; justify-content: space-between; font-size: 0.85rem; }
+.order-confirm__actions { display: flex; gap: var(--spacing-sm); flex-wrap: wrap; justify-content: center; }
+.order-confirm__btn { padding: 14px 28px; font-size: 0.8rem; letter-spacing: 3px; border-radius: var(--radius-sm); transition: all var(--duration-normal) var(--ease-out); }
+.order-confirm__btn--primary { background: var(--color-accent); color: var(--color-bg); }
+.order-confirm__btn--primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(204,255,0,0.25); }
+.order-confirm__btn--secondary { background: transparent; border: 1px solid var(--color-border); color: var(--color-text-muted); }
+.order-confirm__btn--secondary:hover { border-color: var(--color-text); color: var(--color-text); }

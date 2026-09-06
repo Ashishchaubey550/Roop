@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { getProductBySlug, getRelatedProducts } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
 import './ProductPage.css';
 
 const ProductPage = () => {
+  const { getProductBySlug, getRelatedProducts, loading } = useProducts();
   const { slug } = useParams();
   const product = getProductBySlug(slug);
   const [selectedSize, setSelectedSize] = useState('');
@@ -37,6 +38,8 @@ const ProductPage = () => {
     }, pageRef);
     return () => ctx.revert();
   }, [slug]);
+
+  if (loading) return <div className="pdp" style={{ minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center" }}><p className="font-wide text-uppercase" style={{ opacity: 0.5, letterSpacing: "0.2em" }}>LOADING...</p></div>;
 
   if (!product) {
     return (
@@ -103,8 +106,8 @@ const ProductPage = () => {
 
             {/* Price */}
             <div className="pdp__price-row">
-              <span className="pdp__price font-wide">₹{product.price.toLocaleString('en-IN')}</span>
-              {product.comparePrice && <span className="pdp__compare-price">₹{product.comparePrice.toLocaleString('en-IN')}</span>}
+              <span className="pdp__price font-wide">₹{(product.price || 0).toLocaleString('en-IN')}</span>
+              {product.comparePrice && <span className="pdp__compare-price">₹{(product.comparePrice || 0).toLocaleString('en-IN')}</span>}
               {discount > 0 && <span className="pdp__save-badge font-body text-uppercase">SAVE {discount}%</span>}
             </div>
 
@@ -190,7 +193,7 @@ const ProductPage = () => {
                   <div className="shop-card__info">
                     <span className="shop-card__fit text-uppercase font-body">{rp.category} Fit</span>
                     <h3 className="shop-card__name font-body">{rp.name}</h3>
-                    <span className="shop-card__price font-wide">₹{rp.price.toLocaleString('en-IN')}</span>
+                    <span className="shop-card__price font-wide">₹{(rp.price || 0).toLocaleString('en-IN')}</span>
                   </div>
                 </Link>
               ))}

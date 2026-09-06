@@ -65,7 +65,7 @@ const CartPage = () => {
                   <div className="cart-page__item-details">
                     <h3 className="font-body">{item.name}</h3>
                     <p className="text-muted">{item.size} / {item.color}</p>
-                    <span className="cart-page__item-unit-price text-muted">₹{item.price.toLocaleString('en-IN')}</span>
+                    <span className="cart-page__item-unit-price text-muted">₹{(item.price || 0).toLocaleString('en-IN')}</span>
                   </div>
                 </div>
                 <div className="cart-page__item-qty">

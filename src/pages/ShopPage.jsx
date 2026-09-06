@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import products, { getProductsByCategory } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
@@ -24,6 +24,7 @@ const ShopPage = () => {
   const [gridCols, setGridCols] = useState(4);
   const gridRef = useRef(null);
   const headerRef = useRef(null);
+  const { getProductsByCategory, loading } = useProducts();
   const { addToCart } = useCart();
   const { toggleWishlist, isWishlisted } = useWishlist();
   const { addToast } = useToast();
@@ -70,6 +71,8 @@ const ShopPage = () => {
     toggleWishlist(productId);
     addToast(isWishlisted(productId) ? 'Removed from wishlist' : 'Added to wishlist', 'success');
   };
+
+  if (loading) return <div className="shop-page" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><p className="font-wide text-uppercase" style={{ opacity: 0.5, letterSpacing: '0.2em' }}>LOADING PRODUCTS...</p></div>;
 
   return (
     <section className="shop-page">
@@ -138,8 +141,8 @@ const ShopPage = () => {
                 <span className="shop-card__fit text-uppercase font-body">{product.category} Fit</span>
                 <h3 className="shop-card__name font-body">{product.name}</h3>
                 <div className="shop-card__price-row">
-                  <span className="shop-card__price font-wide">₹{product.price.toLocaleString('en-IN')}</span>
-                  {product.comparePrice && <span className="shop-card__compare-price">₹{product.comparePrice.toLocaleString('en-IN')}</span>}
+                  <span className="shop-card__price font-wide">₹{(product.price || 0).toLocaleString('en-IN')}</span>
+                  {product.comparePrice ? <span className="shop-card__compare-price">₹{(product.comparePrice || 0).toLocaleString('en-IN')}</span> : null}
                 </div>
                 {!product.inStock && <span className="shop-card__oos text-uppercase font-body">Sold Out</span>}
               </div>

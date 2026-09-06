@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import products from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../context/ToastContext';
@@ -15,6 +15,7 @@ const ProductGrid = () => {
   const gridRef = useRef(null);
   const itemsRef = useRef([]);
   const [activeFilter, setActiveFilter] = useState('all');
+  const { products, loading } = useProducts();
   const { addToCart } = useCart();
   const { toggleWishlist, isWishlisted } = useWishlist();
   const { addToast } = useToast();
@@ -56,6 +57,8 @@ const ProductGrid = () => {
     toggleWishlist(productId);
     addToast(isWishlisted(productId) ? 'Removed from wishlist' : 'Added to wishlist', 'success');
   };
+
+  if (loading) return null;
 
   return (
     <section className="products" ref={sectionRef}>
@@ -106,8 +109,8 @@ const ProductGrid = () => {
                 <span className="product-card__fit text-uppercase font-body">{product.category} Fit</span>
                 <h3 className="product-card__name font-body">{product.name}</h3>
                 <div className="product-card__price-row">
-                  <span className="product-card__price font-wide">₹{product.price.toLocaleString('en-IN')}</span>
-                  {product.comparePrice && <span className="product-card__compare">₹{product.comparePrice.toLocaleString('en-IN')}</span>}
+                  <span className="product-card__price font-wide">₹{(product.price || 0).toLocaleString('en-IN')}</span>
+                  {product.comparePrice && <span className="product-card__compare">₹{(product.comparePrice || 0).toLocaleString('en-IN')}</span>}
                 </div>
               </div>
             </Link>

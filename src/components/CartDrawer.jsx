@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { useCart } from '../context/CartContext';
-import { getProductById } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import './CartDrawer.css';
 
 const CartDrawer = ({ isOpen, onClose }) => {

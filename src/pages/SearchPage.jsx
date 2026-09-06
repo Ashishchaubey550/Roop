@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { searchProducts } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import './SearchPage.css';
 
 const SearchPage = () => {
+  const { searchProducts } = useProducts();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const inputRef = useRef(null);
@@ -57,7 +58,7 @@ const SearchPage = () => {
                 <div className="shop-card__info">
                   <span className="shop-card__fit text-uppercase font-body">{product.category} Fit</span>
                   <h3 className="shop-card__name font-body">{product.name}</h3>
-                  <span className="shop-card__price font-wide">₹{product.price.toLocaleString('en-IN')}</span>
+                  <span className="shop-card__price font-wide">₹{(product.price || 0).toLocaleString('en-IN')}</span>
                 </div>
               </Link>
             ))}

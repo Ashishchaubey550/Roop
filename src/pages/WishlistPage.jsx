@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
-import { getProductById } from '../data/products';
+import { useProducts } from '../context/ProductsContext';
 import './WishlistPage.css';
 
 const WishlistPage = () => {
+  const { getProductById } = useProducts();
   const { wishlist, toggleWishlist } = useWishlist();
   const { addToCart } = useCart();
   const { addToast } = useToast();
@@ -43,7 +44,7 @@ const WishlistPage = () => {
                 </Link>
                 <div className="wishlist-card__info">
                   <Link to={`/product/${product.slug}`} className="interactive"><h3 className="font-body">{product.name}</h3></Link>
-                  <span className="wishlist-card__price font-wide">₹{product.price.toLocaleString('en-IN')}</span>
+                  <span className="wishlist-card__price font-wide">₹{(product.price || 0).toLocaleString('en-IN')}</span>
                   <div className="wishlist-card__actions">
                     <button className="wishlist-card__cart-btn font-wide text-uppercase interactive" onClick={() => handleAddToCart(product)}>ADD TO CART</button>
                     <button className="wishlist-card__remove-btn interactive" onClick={() => { toggleWishlist(product.id); addToast('Removed from wishlist'); }} aria-label="Remove">✕</button>

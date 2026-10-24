@@ -48,3 +48,17 @@
   .auth-page__visual { min-height: 200px; padding: var(--spacing-xl); }
   .auth-page__form-col { padding: var(--spacing-md); }
 }
+
+/* Forgot password button */
+.auth-forgot-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.auth-forgot-btn:hover {
+  color: var(--accent, #fff);
+}

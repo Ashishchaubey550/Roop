@@ -19,6 +19,7 @@ import RegisterPage from './pages/RegisterPage';
 import AccountPage from './pages/AccountPage';
 import WishlistPage from './pages/WishlistPage';
 import SearchPage from './pages/SearchPage';
+import OAuthCallbackPage from './pages/OAuthCallbackPage';
 import OrderConfirmPage from './pages/OrderConfirmPage';
 import SizeGuidePage from './pages/SizeGuidePage';
 import ShippingPage from './pages/ShippingPage';
@@ -80,6 +81,7 @@ function App() {
           <Route path="/account/login" element={<LoginPage />} />
           <Route path="/account/register" element={<RegisterPage />} />
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/account/oauth/callback" element={<OAuthCallbackPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/order-confirmation" element={<OrderConfirmPage />} />

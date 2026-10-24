@@ -1,94 +1,108 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import wixClient from '../lib/wixClient';
+import { useAuth } from './AuthContext';
 
 const WishlistContext = createContext();
 const STORAGE_KEY = 'roop_wishlist';
+const COLLECTION_ID = 'Wishlists';
 
-// Server sync functions for logged-in users
-async function addToWishlistRemote(userId, productId) {
-  if (!wixClient) return;
+// --- Wix CMS sync helpers ---
+async function saveWishlistToServer(userId, wishlist) {
+  if (!wixClient || !userId) return;
   try {
-    await wixClient.items.insert('Wishlists', { userId, productId });
-  } catch (error) {
-    console.error('Failed to sync wishlist add:', error);
-  }
-}
-
-async function removeFromWishlistRemote(userId, productId) {
-  if (!wixClient) return;
-  try {
-    const result = await wixClient.items
-      .query('Wishlists')
-      .eq('userId', userId)
-      .eq('productId', productId)
-      .find();
-
+    const result = await wixClient.items.query(COLLECTION_ID).eq('userId', userId).find();
+    
     if (result.items.length > 0) {
-      await wixClient.items.remove('Wishlists', result.items[0]._id);
+      await wixClient.items.update(COLLECTION_ID, {
+        ...result.items[0],
+        productIds: JSON.stringify(wishlist),
+        updatedAt: new Date().toISOString(),
+      });
+    } else {
+      await wixClient.items.insert(COLLECTION_ID, {
+        userId,
+        productIds: JSON.stringify(wishlist),
+        updatedAt: new Date().toISOString(),
+      });
     }
   } catch (error) {
-    console.error('Failed to sync wishlist remove:', error);
+    console.error('Failed to save wishlist to server:', error);
   }
 }
 
 async function loadWishlistFromServer(userId) {
-  if (!wixClient) return null;
+  if (!wixClient || !userId) return null;
   try {
-    const result = await wixClient.items
-      .query('Wishlists')
-      .eq('userId', userId)
-      .find();
-
-    return result.items.map(item => item.productId);
+    const result = await wixClient.items.query(COLLECTION_ID).eq('userId', userId).find();
+    if (result.items.length > 0) {
+      return JSON.parse(result.items[0].productIds || '[]');
+    }
   } catch (error) {
-    console.error('Failed to load server wishlist:', error);
-    return null;
+    console.error('Failed to load wishlist from server:', error);
   }
+  return null;
 }
 
 export const WishlistProvider = ({ children }) => {
-  const [wishlist, setWishlist] = useState(() => {
-    try {
-      const data = localStorage.getItem(STORAGE_KEY);
-      return data ? JSON.parse(data) : [];
-    } catch { return []; }
-  });
+  const { user } = useAuth();
+  const userId = user?._id || user?.id || null;
 
-  const [userId, setUserId] = useState(null);
+  const [wishlist, setWishlist] = useState([]);
 
+  // Load wishlist on login / clear on logout
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(wishlist));
-  }, [wishlist]);
-
-  const syncWithServer = async (uid) => {
-    setUserId(uid);
-    const serverWishlist = await loadWishlistFromServer(uid);
-    if (serverWishlist) {
-      setWishlist(prev => [...new Set([...prev, ...serverWishlist])]);
-    }
-  };
-
-  const toggleWishlist = (productId) => {
-    const isCurrentlyWishlisted = wishlist.includes(productId);
-    setWishlist(prev =>
-      isCurrentlyWishlisted
-        ? prev.filter(id => id !== productId)
-        : [...prev, productId]
-    );
-    if (userId) {
-      if (isCurrentlyWishlisted) {
-        removeFromWishlistRemote(userId, productId);
+    async function syncWishlist() {
+      if (userId) {
+        // User logged in — load from server
+        const serverWishlist = await loadWishlistFromServer(userId);
+        const localWishlist = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        
+        if (serverWishlist && serverWishlist.length > 0) {
+          // Merge server + local (deduplicate)
+          const merged = [...new Set([...serverWishlist, ...localWishlist])];
+          setWishlist(merged);
+          saveWishlistToServer(userId, merged);
+        } else if (localWishlist.length > 0) {
+          setWishlist(localWishlist);
+          saveWishlistToServer(userId, localWishlist);
+        }
+        localStorage.removeItem(STORAGE_KEY);
       } else {
-        addToWishlistRemote(userId, productId);
+        // User logged out — clear wishlist
+        setWishlist([]);
+        localStorage.removeItem(STORAGE_KEY);
       }
     }
+    syncWishlist();
+  }, [userId]);
+
+  // Sync after changes
+  const syncAfterChange = useCallback((newWishlist) => {
+    if (userId) {
+      saveWishlistToServer(userId, newWishlist);
+    } else {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(newWishlist));
+    }
+  }, [userId]);
+
+  const toggleWishlist = (productId) => {
+    setWishlist(prev => {
+      const isCurrentlyWishlisted = prev.includes(productId);
+      const newWishlist = isCurrentlyWishlisted
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId];
+      
+      // Sync to server/localStorage
+      syncAfterChange(newWishlist);
+      return newWishlist;
+    });
   };
 
   const isWishlisted = (productId) => wishlist.includes(productId);
   const wishlistCount = wishlist.length;
 
   return (
-    <WishlistContext.Provider value={{ wishlist, toggleWishlist, isWishlisted, wishlistCount, syncWithServer }}>
+    <WishlistContext.Provider value={{ wishlist, toggleWishlist, isWishlisted, wishlistCount }}>
       {children}
     </WishlistContext.Provider>
   );

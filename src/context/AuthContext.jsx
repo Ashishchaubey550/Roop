@@ -1,6 +1,16 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import wixClient from '../lib/wixClient';
-import { login, register, logout, isLoggedIn, getCurrentMember } from '../services/authService';
+import {
+  login,
+  register,
+  logout,
+  isLoggedIn,
+  getCurrentMember,
+  restoreTokens,
+  startGoogleLogin,
+  handleOAuthCallback,
+  sendPasswordReset,
+} from '../services/authService';
 
 const AuthContext = createContext();
 
@@ -8,20 +18,35 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
+  // On app load, restore tokens and check if user is logged in
   useEffect(() => {
-    async function checkAuth() {
+    async function initAuth() {
       try {
-        if (wixClient && isLoggedIn()) {
+        if (!wixClient) {
+          setAuthLoading(false);
+          return;
+        }
+
+        // Restore saved tokens
+        restoreTokens();
+
+        // Generate visitor tokens if not logged in (required for Wix SDK)
+        if (!isLoggedIn()) {
+          await wixClient.auth.generateVisitorTokens();
+        }
+
+        // If logged in, fetch member data
+        if (isLoggedIn()) {
           const member = await getCurrentMember();
           setUser(member);
         }
       } catch (err) {
-        console.log('Auth check skipped:', err.message);
+        console.log('Auth init:', err.message);
       } finally {
         setAuthLoading(false);
       }
     }
-    checkAuth();
+    initAuth();
   }, []);
 
   const handleLogin = async (email, password) => {
@@ -42,9 +67,31 @@ export function AuthProvider({ children }) {
     return result;
   };
 
-  const handleLogout = async () => {
-    await logout();
+  const handleGoogleLogin = async () => {
+    try {
+      await startGoogleLogin();
+      // This redirects the page, so we won't reach here
+    } catch (error) {
+      return { success: false, error: error.message };
+    }
+  };
+
+  const handleOAuthReturn = async () => {
+    const result = await handleOAuthCallback();
+    if (result.success) {
+      const member = await getCurrentMember();
+      setUser(member);
+    }
+    return result;
+  };
+
+  const handleLogout = () => {
+    logout();
     setUser(null);
+  };
+
+  const handlePasswordReset = async (email) => {
+    return await sendPasswordReset(email);
   };
 
   return (
@@ -53,7 +100,10 @@ export function AuthProvider({ children }) {
       authLoading,
       login: handleLogin,
       register: handleRegister,
+      loginWithGoogle: handleGoogleLogin,
+      handleOAuthReturn,
       logout: handleLogout,
+      sendPasswordReset: handlePasswordReset,
       isLoggedIn: !!user,
     }}>
       {children}

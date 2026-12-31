@@ -1,19 +1,28 @@
-# React + Vite
+# ROOP
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Online store for a Gen Z streetwear brand selling premium printed oversized and regular fit t-shirts.
 
-Currently, two official plugins are available:
+**[Live site](https://roop-alpha.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![ROOP homepage](docs/screenshot.jpg)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Shop by category, product pages, search and wishlist
+- Cart drawer, checkout and order confirmation
+- Customer accounts with saved addresses, backed by Wix
+- Falls back to local product data when Wix is not configured
+- GSAP animations and Lenis smooth scrolling
 
-## Expanding the Oxlint configuration
+## Built with
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# Roop
-# Roop
-# Roop
+React 19, Vite, React Router, Wix SDK, GSAP, Lenis
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+To connect Wix, create a `.env` file with `VITE_WIX_CLIENT_ID`. Anything starting with `VITE_` is visible in the browser, so never put a private API key there on a deployed site.
